@@ -15,6 +15,9 @@ Works with **Claude Code, OpenAI Codex, Gemini CLI, GitHub Copilot, Cursor**, an
 any other assistant that reads `SKILL.md` files. The skills are written in
 English and answer in **your** language.
 
+> **No solutions inside.** This repository contains no code from any 42
+> project, and the skills will not write it for you.
+>
 > Unofficial. Not affiliated with or endorsed by 42 or any 42 campus. Your
 > subject's rules about AI always take precedence over these skills.
 
