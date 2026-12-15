@@ -53,10 +53,41 @@ AI にその逆をさせます。概念を説明し、問いを返し、**あな
 
 必要なもの:`git`、`bash`、Python 3(PDF の補助スクリプトとテスト用)。Windows では WSL を使ってください。
 
+インストールの方法は 2 つあります。どちらでも、できあがる状態は同じです。
+
+### 方法 1:自分でコマンドを打つ
+
 ```bash
 git clone https://github.com/SoKusakabe/42-learning-skills.git ~/42-learning-skills
+~/42-learning-skills/install.sh --dry-run   # 何が変わるかを先に見る
 ~/42-learning-skills/install.sh
 ```
+
+そのあと、`~/.42-learning/config.md` を書きます([インストールのあと](#インストールのあと) を参照)。
+
+### 方法 2:AI に頼む
+
+あなたのパソコンでコマンドを実行できる AI(Claude Code、Codex、Gemini CLI、GitHub Copilot CLI、
+Cursor のエージェントなど)が必要です。ブラウザで話すだけの AI はインストールできないので、方法 1 を使ってください。
+
+次のプロンプトを、そのまま AI に貼ります。
+
+```text
+42 Learning Skills をインストールしてください:https://github.com/SoKusakabe/42-learning-skills
+
+1. リポジトリを ~/42-learning-skills に clone する。既にあれば、そこで `git pull` する。
+2. 何かを実行する前に README.ja.md と install.sh を読み、このパソコンの何が変わるかを数行で説明する。
+3. `~/42-learning-skills/install.sh --dry-run` を実行して結果を見せ、どの AI 向けに入れるかを聞く(既定は claude と agents)。私が選んだオプションで実行する。既存のフォルダは消さず、上書きもしない。SKIPPED と出た行があれば、理由を説明し、どうするかを私に聞く。
+4. ~/.42-learning/config.md を一緒に書く。学校のメールアドレス、答えに使う言語、課題の subject の学習用の翻訳を作るかを私に聞き、私が答えたことだけを書く。
+5. templates/instructions-snippet.md をあなたの全体の指示ファイルに足すかを聞く。足す場合は、そのファイルと足す場所を見せてから、何も消さずに末尾に足す。
+6. スキルが見えているかを確かめ(/skills や、スキルのフォルダの一覧などで)、この AI でのスキルの呼び出し方を教える。
+
+決まり:コマンドは実行する前に説明する。sudo は使わない。push や公開は一切しない。
+```
+
+AI は、何かを変える前に、計画と `--dry-run` の結果を見せるはずです。見せずに進めようとしたら止めて、方法 1 を使ってください。
+
+### インストーラがすること
 
 `install.sh` は **symlink** を張るので、`git pull` すれば、すべての AI のスキルが一度に更新されます。
 同じ名前のフォルダが既にあれば、上書きせずに飛ばします。
@@ -69,6 +100,8 @@ git clone https://github.com/SoKusakabe/42-learning-skills.git ~/42-learning-ski
 | `--tool all` | 上のすべて | |
 
 ほかに `--dry-run`(試すだけ)、`--uninstall`(link だけを外し、学びと設定は残す)があります。
+
+### インストールのあと
 
 AI ごとの注意:
 
@@ -88,7 +121,7 @@ AI ごとの注意:
 ### 全体の指示(おすすめ)
 
 スキルは、作業の内容が合ったときにだけ読み込まれます。どの会話でも学習の方針が効くように、
-[templates/instructions-snippet.md](templates/instructions-snippet.md) を AI の全体の指示ファイルに貼ってください。
+[templates/instructions-snippet.md](templates/instructions-snippet.md) を AI の全体の指示ファイルに貼ってください(方法 2 では、AI が足すかを聞いてくれます)。
 
 | AI | ファイル |
 |---|---|

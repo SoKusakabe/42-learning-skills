@@ -57,10 +57,44 @@ what you want ("explain pointers to me") and the matching skill is picked up.
 Requirements: `git`, `bash`, and Python 3 (for the PDF helper and tests).
 On Windows, use WSL.
 
+There are two ways to install. Both end in the same state.
+
+### Option 1: Run the commands yourself
+
 ```bash
 git clone https://github.com/SoKusakabe/42-learning-skills.git ~/42-learning-skills
+~/42-learning-skills/install.sh --dry-run   # see what will change
 ~/42-learning-skills/install.sh
 ```
+
+Then fill in `~/.42-learning/config.md` (see [After installing](#after-installing)).
+
+### Option 2: Ask your AI assistant
+
+This needs an assistant that can run commands on your computer (Claude Code,
+Codex, Gemini CLI, GitHub Copilot CLI, Cursor's agent, ...). A chat-only assistant
+in a web browser cannot install anything — use Option 1 instead.
+
+Copy this prompt into your assistant. You can add a line in your own language;
+the assistant will then talk to you in it.
+
+```text
+Install the 42 Learning Skills for me: https://github.com/SoKusakabe/42-learning-skills
+
+1. Clone the repository to ~/42-learning-skills. If it already exists, run `git pull` there instead.
+2. Before running anything, read README.md and install.sh, and tell me in a few lines what the installer will change on my computer.
+3. Run `~/42-learning-skills/install.sh --dry-run`, show me the result, and ask which assistants to install for (default: claude + agents). Then run it with the options I choose. Never delete or overwrite an existing folder: if a line says SKIPPED, tell me why and ask me what to do.
+4. Help me fill in ~/.42-learning/config.md: ask me for my school email, the language you should answer in, and whether I want a translated study copy of each subject. Write only what I tell you.
+5. Ask whether to add templates/instructions-snippet.md to your global instruction file. If I say yes, show me the file and where you will add it, then append it without removing anything.
+6. Check that the skills are visible (for example with /skills, or by listing the skill folders), and tell me how to call a skill in this assistant.
+
+Rules: explain each command before you run it, never use sudo, and never push or publish anything.
+```
+
+The assistant should show you its plan and the `--dry-run` output before it
+changes anything. If it does not, stop it and use Option 1.
+
+### What the installer does
 
 `install.sh` creates **symlinks**, so `git pull` updates every assistant at once.
 It never overwrites an existing folder with the same name.
@@ -74,6 +108,8 @@ It never overwrites an existing folder with the same name.
 
 Other options: `--dry-run`, `--uninstall` (removes only the links; your lessons
 and settings stay).
+
+### After installing
 
 Notes per assistant:
 
@@ -95,7 +131,7 @@ The installer also creates `~/.42-learning/`:
 
 Skills load only when a task matches them. To keep the learning policy active in
 every conversation, paste [templates/instructions-snippet.md](templates/instructions-snippet.md)
-into your assistant's global instruction file:
+into your assistant's global instruction file (Option 2 offers to do this for you):
 
 | Assistant | File |
 |---|---|
